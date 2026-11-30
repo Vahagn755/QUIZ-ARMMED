@@ -1,0 +1,25 @@
+name: server-health
+# Ամեն 10 րոպեն մեկ ստուգում է սերվերն ու բազան (նաև չի թողնում Render-ին «քնել»)։
+# Եթե սերվերը կամ բազան չի պատասխանում, աշխատանքը կընկնի, և GitHub-ը նամակ կուղարկի։
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API and database
+        run: |
+          for i in 1 2 3 4; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 https://armmed-api.onrender.com/health/db || echo 000)
+            echo "attempt $i -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          exit 1
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Daily reminders (server decides the hour)
+        run: curl -s --max-time 60 -X POST https://armmed-api.onrender.com/api/cron/remind || true
