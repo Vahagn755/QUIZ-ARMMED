@@ -31,7 +31,7 @@ h1 em{font-style:normal;color:var(--gold)}
 video{display:block;width:100%;background:#000}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:40px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 8px;text-align:center;min-width:0}
-.stat b{display:block;font-size:clamp(20px,6vw,36px);color:var(--gold)}.stat span{color:var(--hint);font-size:12.5px;display:block}
+.stat b{display:block;font-size:clamp(20px,6vw,36px);color:var(--gold)}.stat span{color:var(--hint);font-size:12px;display:block;overflow-wrap:anywhere}
 h2{font-size:clamp(26px,4.6vw,38px);text-align:center;margin:56px 0 8px}
 .lead{color:var(--hint);text-align:center;max-width:560px;margin:0 auto 30px}
 .feat{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:18px}
@@ -51,6 +51,25 @@ h2{font-size:clamp(26px,4.6vw,38px);text-align:center;margin:56px 0 8px}
 .plan li{margin:0 0 8px 18px;color:var(--hint)}
 .final{text-align:center;background:linear-gradient(160deg,#1d2a52,#14182a);border:1px solid var(--line);border-radius:30px;padding:46px 20px;margin:56px 0 30px}
 .final h2{margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1b1608;font-weight:800;margin-bottom:12px}
+.step b{display:block;font-size:18px;margin-bottom:4px}.step span{color:var(--hint);font-size:14.5px}
+.chap{max-width:340px;margin:14px auto 0;display:grid;gap:6px}
+.chap button{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.chap button:active{background:#202538}.chap time{color:var(--gold);font-variant-numeric:tabular-nums;font-size:13px;min-width:34px}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:14.5px}
+.cmp th:first-child,.cmp td:first-child{width:27%}.cmp th,.cmp td{padding:12px 10px;overflow-wrap:anywhere;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}.cmp th{font-size:13px;color:var(--hint);font-weight:600}
+.cmp .y{color:var(--teal);font-weight:700}.cmp .n{color:var(--hint)}
+.cmp td:nth-child(2),.cmp th:nth-child(2){background:#e0b25c10}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}details p{color:var(--hint);margin-top:10px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#0d0f16 60%,#0d0f1600);display:none}
+.sticky .btn{display:block;text-align:center}
+@media(max-width:759px){.sticky{display:block}body{padding-bottom:84px}}
 footer{color:var(--hint);font-size:12.5px;text-align:center;padding:24px 0 50px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -64,13 +83,28 @@ footer{color:var(--hint);font-size:12.5px;text-align:center;padding:24px 0 50px;
   <p class="sub">Լիցենզիայի քննության 9 ուղղություն, կլինիկական քեյսեր և բժշկական անգլերեն՝ իսկական ձայնով արտասանությամբ։ Առանց տեղադրման, մեկ սեղմումով։</p>
   <div class="cta"><a class="btn" href="https://t.me/ArmMedQuiz_bot/MED_Quiz">Սկսել անվճար →</a><a class="btn ghost" href="#features">Ինչ կա ներսում</a></div>
   <p class="note">Բացվում է Telegram-ում · առաջին քայլերը անվճար են</p>
-  <div class="video"><video src="promo.mp4" poster="poster.jpg" controls playsinline preload="none"></video></div>
+  <div class="video"><video id="pv" src="promo.mp4" poster="poster.jpg" controls playsinline preload="none"></video></div>
+  <div class="chap" id="chap">
+    <button data-t="4"><time>0:04</time>Լիցենզիայի քննություն</button>
+    <button data-t="8"><time>0:08</time>Կլինիկական քեյսեր</button>
+    <button data-t="13"><time>0:13</time>Ճանապարհ և մակարդակներ</button>
+    <button data-t="17"><time>0:17</time>Դուել, թոփ, սխալների վրա աշխատանք</button>
+    <button data-t="21"><time>0:21</time>Ինչ է անվճար</button>
+  </div>
 </section>
 
 <div class="stats">
   <div class="stat"><b>3 400+</b><span>հարց՝ լիցենզիայի քննության համար</span></div>
   <div class="stat"><b>9</b><span>լիցենզիայի ուղղություն</span></div>
   <div class="stat"><b>19</b><span>մասնագիտություն՝ քեյսերով</span></div>
+</div>
+
+<h2>Ինչպես է աշխատում</h2>
+<p class="lead">Առանց գրանցման ձևերի և ծրագրի տեղադրման։</p>
+<div class="steps">
+  <div class="step"><b>Բացիր Telegram-ում</b><span>Սեղմիր «Սկսել անվճար»՝ հավելվածը բացվում է բոտի ներսում։</span></div>
+  <div class="step"><b>Ընտրիր բաժին</b><span>Լիցենզիայի ուղղություն, կլինիկական քեյսեր կամ բժշկական անգլերեն։</span></div>
+  <div class="step"><b>Պատասխանիր և սովորիր</b><span>Տես ճիշտ պատասխանը բացատրությամբ, հավաքիր միավորներ և բարձրացրու մակարդակդ։</span></div>
 </div>
 
 <h2 id="features">Ինչ կա ներսում</h2>
@@ -102,6 +136,18 @@ footer{color:var(--hint);font-size:12.5px;text-align:center;padding:24px 0 50px;
   <div class="mini"><div>🔁</div><b>Սխալների վրա աշխատանք</b><span>Հավելվածը կրկնել է տալիս հենց այն, ինչում սխալվել ես։</span></div>
 </div>
 
+<h2>Ինչու ոչ միայն ֆայլեր</h2>
+<p class="lead">Ֆայլերով սովորելը հարմար է կարդալու համար։ Պրակտիկայի համար սա ավելի հարմար է։</p>
+<table class="cmp">
+  <tr><th></th><th>MedQuiz Armenia</th><th>PDF և գրքեր</th></tr>
+  <tr><td>Լեզու</td><td class="y">Հայերեն</td><td class="n">Հաճախ անգլերեն կամ ռուսերեն</td></tr>
+  <tr><td>Բացատրություն</td><td class="y">Պատասխանից անմիջապես հետո</td><td class="n">Առանձին, պետք է փնտրել</td></tr>
+  <tr><td>Սխալների կրկնություն</td><td class="y">Ավտոմատ</td><td class="n">Ձեռքով</td></tr>
+  <tr><td>Սարք</td><td class="y">Հեռախոս, առանց տեղադրման</td><td class="n">Ֆայլ պետք է բացել և պահել</td></tr>
+  <tr><td>Անգլերեն արտասանություն</td><td class="y">Իսկական ձայնով</td><td class="n">Չկա</td></tr>
+  <tr><td>Մոտիվացիա</td><td class="y">Դուել, թոփ, մեդալներ</td><td class="n">Չկա</td></tr>
+</table>
+
 <h2>Ինչ է անվճար, ինչ՝ Plus</h2>
 <p class="lead">Սկսիր առանց վճարի, վճարիր միայն եթե հավանես։</p>
 <div class="plans">
@@ -113,6 +159,15 @@ footer{color:var(--hint);font-size:12.5px;text-align:center;padding:24px 0 50px;
     <li>Լիցենզիայի ընտրած ուղղության բոլոր հարցերը՝ ընդմիշտ</li><li>Առանց բաժանորդագրության</li></ul></div>
 </div>
 
+<h2>Հաճախ տրվող հարցեր</h2>
+<p class="lead">Եթե պատասխանդ այստեղ չկա, գրիր բոտին։</p>
+<details><summary>Ինչ արժե՞</summary><p>Սկսելը անվճար է։ QuizMD Plus-ը ընտրվում է ժամկետով և վճարվում է Telegram Stars-ով հավելվածի ներսում։ Լիցենզիայի մեկ ուղղությունը կարելի է բացել մեկանգամյա վճարով՝ 250 ⭐ (մոտ $5)։</p></details>
+<details><summary>Պե՞տք է ինչ-որ բան տեղադրել</summary><p>Ոչ։ Հավելվածը բացվում է Telegram-ի ներսում, բավական է բոտի հղումը։</p></details>
+<details><summary>Ինչպե՞ս եմ վճարում</summary><p>Telegram Stars-ով՝ հավելվածի ներսում, առանց քարտի տվյալներ մուտքագրելու։</p></details>
+<details><summary>Ճի՞շտ են պատասխանները</summary><p>Մենք ձգտում ենք ճշգրտության, բայց սխալներ հնարավոր են, հատկապես լիցենզիայի մեծ բազայում։ Եթե սխալ կամ վիճելի պատասխան տեսնես, գրիր՝ կստուգենք և կուղղենք։ Նյութը ուսումնական է և չի փոխարինում պաշտոնական քննական նյութերին։</p></details>
+<details><summary>Կարելի՞ է նվիրել Plus ընկերոջս</summary><p>Այո, հավելվածում կա նվիրելու հնարավորություն։</p></details>
+<details><summary>Ինչ տվյալներ են պահվում</summary><p>Պահվում է միայն քո առաջընթացը՝ միավորներ, արդյունքներ և մեդալներ՝ կապված Telegram հաշվիդ հետ։</p></details>
+
 <section class="final">
   <h2>Պատրա՞ստ ես փորձել</h2>
   <p class="sub">Բացիր Telegram-ում և սկսիր առաջին քեյսից։</p>
@@ -120,5 +175,9 @@ footer{color:var(--hint);font-size:12.5px;text-align:center;padding:24px 0 50px;
 </section>
 <footer>MedQuiz Armenia · Նյութը նախատեսված է միայն ուսումնական նպատակով և չի փոխարինում բժշկական խորհրդատվությանը կամ պաշտոնական քննական նյութերին։</footer>
 </div>
+<div class="sticky"><a class="btn" href="https://t.me/ArmMedQuiz_bot/MED_Quiz">Սկսել անվճար →</a></div>
+<script>
+document.querySelectorAll("#chap button").forEach(function(b){b.onclick=function(){var v=document.getElementById("pv");v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({block:"center",behavior:"smooth"})}});
+</script>
 </body>
 </html>
