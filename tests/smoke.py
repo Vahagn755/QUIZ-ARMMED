@@ -36,7 +36,8 @@ def arr(name):
 extra = arr("EXTRA_CASES")
 leak = [c["id"] for c in extra if int(c["id"].rsplit("_", 1)[1]) > 5 and c["c"] >= 0]
 check(not leak, f"Plus քեյսերի պատասխանները HTML-ում չեն ({len(leak)} արտահոսք)")
-lic = arr("LIC_CASES")
+import glob as _g, json as _j
+lic = [c for f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lic", "*.json"))) for c in _j.load(open(f, encoding="utf-8"))]
 leak2 = [c["id"] for c in lic if int(c["id"].rsplit("_", 1)[1]) > 50 and c["c"] >= 0]
 check(not leak2, f"Լիցենզիայի վճարովի պատասխանները HTML-ում չեն ({len(leak2)} արտահոսք)")
 check(len(extra) >= 186 and len(lic) >= 3000, f"քեյսերի քանակը՝ {len(extra)} + {len(lic)}")
