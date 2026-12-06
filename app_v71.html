@@ -436,7 +436,7 @@ window.addEventListener('load',hide);setTimeout(hide,4000);})();
 
 <!-- ԲԺՇԿԱԿԱՆ ԱՆԳԼԵՐԵՆ -->
 <div id="wn" class="wn"><div class="wnc">
-  <div class="wnh"><div class="e">✨</div><div><h2>Ի՞նչ նոր կա</h2><small id="wnV"></small></div></div>
+  <div class="wnh"><div class="e">✨</div><div><h2>ԹԱՐՄԱՑՈՒՄՆԵՐ</h2><small>Ահա թե ինչ ավելացավ</small></div></div>
   <div id="wnList"></div>
   <div class="wnb"><button class="btn btn2" id="wnShare">📤 Պատմիր ընկերոջդ</button><button class="btn" id="wnOk">Լավ, հասկացա</button></div>
 </div></div>
@@ -2427,13 +2427,13 @@ $("repBtn").onclick = async () => {
 const WN_VER = "1.7";
 const WN_ITEMS = [
   ["📈", "ԷԿԳ բաժին", "11 դաս զրոյից՝ պատկերներով, և 59 ԷԿԳ հարց։"],
-  ["🩺", "+763 նոր քեյս", "Նոր կլինիկական քեյսեր բոլոր ուղղություններում։"],
+  ["🩺", "+1000 նոր քեյս", "Նոր կլինիկական քեյսեր բոլոր 19 ուղղություններում։"],
   ["🏅", "Ավատարներ և անուններ", "Աղյուսակում, լիգայում և մենամարտում երևում են իրական նկարներն ու անունները։"],
-  ["🎁", "Հրավիրիր ընկերոջդ", "Ընկերդ պատասխանում է 5 հարցի, և երկուսդ էլ ստանում եք 3 օր Plus։"],
+  ["🎁", "Հրավիրիր ընկերոջդ", "Ընկերդ պատասխանում է 5 հարցի, և երկուսդ էլ ստանում եք 3 օր Plus բաժանորդագրություն։"],
   ["⚠️", "«Պատասխանը սխալ է թվում»", "Նկատեցի՞ր սխալ. սեղմիր կոճակը, և մենք կստուգենք։"]
 ];
 function showWhatsNew() {
-  const l = $("wnList"); l.innerHTML = ""; $("wnV").textContent = "Տարբերակ " + WN_VER;
+  const l = $("wnList"); l.innerHTML = ""; 
   WN_ITEMS.forEach(it => {
     const d = document.createElement("div"); d.className = "wni";
     d.innerHTML = '<div class="i"></div><div><b></b><span></span></div>';
