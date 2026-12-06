@@ -2517,7 +2517,17 @@ renderHub();
   ["focus", "pointerdown", "touchstart"].forEach(ev => window.addEventListener(ev, () => sh(false), { passive: true }));
 })();
 try { if (IS_WEB && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
-initHomeScreen(); refreshRemind(); refreshPlus().then(refreshLic).then(() => { if (cur === "hub") renderHub(); });
+initHomeScreen(); refreshRemind(); refreshPlus().then(refreshLic).then(() => { if (cur === "hub") renderHub(); openCaseLink(); });
+async function openCaseLink() {   // t.me/...?startapp=case_<id>. բացում է կոնկրետ քեյսը (օր.՝ սխալի նշումից)
+  try {
+    const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+    if (!sp || sp.indexOf("case_") !== 0) return;
+    const id = sp.slice(5), c = ALL_CASES.concat(LIC_CASES).find(x => x.id === id);
+    if (!c) { toast("Քեյսը չգտնվեց"); return; }
+    if (licKey(c)) await ensureLicAnswers([c]);
+    origin = "hub"; start([c], "Նշված քեյս", true);
+  } catch (e) {}
+}
 syncNow();
 try { const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param; if (sp && sp.indexOf("duel_") === 0) openDuel(sp.slice(5), true); } catch (e) {}
 claimRef(); checkAdmin(); maybeWhatsNew();
