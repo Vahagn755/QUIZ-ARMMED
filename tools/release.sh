@@ -6,6 +6,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 N="$1"; NEW="app_v${N}.html"
 [ -f "$NEW" ] || { echo "$NEW չկա"; exit 1; }
+# պաշտպանություն. նոր ֆայլը չպետք է լինի ուղղորդող (stub) կամ փոքր
+[ "$(wc -c < "$NEW")" -gt 100000 ] || { echo "ՍԽԱԼ. $NEW-ը չափազանց փոքր է (ուղղորդող՞ է). թողարկումը կանգնեցվեց"; exit 1; }
+grep -q "location.replace" "$NEW" && { echo "ՍԽԱԼ. $NEW-ը ուղղորդող է"; exit 1; }
 OLD=$(python3 -c 'import json;print(json.load(open("latest.json"))["file"])')
 echo "{\"file\":\"$NEW\"}" > latest.json
 sed -i "s/var FALLBACK = \"[^\"]*\"/var FALLBACK = \"$NEW\"/" index.html
