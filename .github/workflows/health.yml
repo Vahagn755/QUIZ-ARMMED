@@ -23,3 +23,8 @@ jobs:
     steps:
       - name: Daily reminders (server decides the hour)
         run: curl -s --max-time 60 -X POST https://armmed-api.onrender.com/api/cron/remind || true
+  channel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Daily quiz poll in the Telegram channel (server decides the hour)
+        run: curl -s --max-time 60 -X POST https://armmed-api.onrender.com/api/cron/channel || true
