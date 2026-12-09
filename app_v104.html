@@ -2376,7 +2376,7 @@ function puNextQ() {
   const lanes = [pu.H * .2, pu.H * .5, pu.H * .8].sort(() => Math.random() - .5);
   const lns = opts.map(o => puWrap(ctx, o.t, 150)), bw = Math.min(190, Math.max(...lns.map(l => Math.max(...l.map(t => ctx.measureText(t).width)))) + 36), bh = 20 + Math.max(...lns.map(l => l.length)) * 19, bx = pu.W + 40;
   pu.bl = opts.map((o, k) => ({ x: bx, y: lanes[k], w: bw, h: bh, ln: lns[k], ok: !!o.ok, hit: false, pop: 0 }));
-  pu.ph = "run"; pu.msg = ""; const q = document.getElementById("puQ"), l = document.getElementById("puL"), r = document.getElementById("puR");
+  pu.rd = 0; pu.ph = "run"; pu.msg = ""; const q = document.getElementById("puQ"), l = document.getElementById("puL"), r = document.getElementById("puR");
   q.textContent = it[0] + (it[0].includes("՞") ? "։" : " …"); l.textContent = "ՀԱՐՑ " + (pu.qi + 1); r.textContent = ""; document.getElementById("puCard").classList.remove("bad", "good"); puHud();
 }
 function puInit() {
@@ -2407,11 +2407,14 @@ function puStep(dt) {
   pu.bl.forEach(b => { if (b.pop > 0) b.pop = Math.max(0, b.pop - dt * 3); });
   if (pu.y < R) { pu.y = R; if (pu.v < 0) pu.v = 0; } if (pu.y > pu.H - R) { pu.y = pu.H - R; if (pu.v > 0) pu.v = 0; }
   pu.bub.forEach(b => { b.x -= b.s * dt; if (b.x < -20) { b.x = pu.W + 20; b.y = Math.random() * pu.H; } });
+  const bf = document.getElementById("puBarF");
   if (pu.ph === "run") {
-    pu.bl.forEach(b => { b.x -= 105 * dt; });
+    if (pu.rd < 2.6) { pu.rd += dt; if (bf) bf.style.width = Math.min(100, pu.rd / 2.6 * 100) + "%"; }
+    else pu.bl.forEach(b => { b.x -= 105 * dt; });
     for (const b of pu.bl) { if (b.hit) continue; const cx = Math.max(b.x, Math.min(px, b.x + b.w)), cy = Math.max(b.y - b.h / 2, Math.min(pu.y, b.y + b.h / 2)); if ((px - cx) ** 2 + (pu.y - cy) ** 2 < R * R) { b.hit = true; puFb(b.ok, "ՍԽԱԼ"); return; } }
     if (pu.bl.every(b => b.x + b.w < -10)) puFb(false, "ԲԱՑ ԹՈՂԵՑԻՐ");
   } else if (pu.ph === "fb") {
+    if (bf) bf.style.width = "100%";
     pu.ft -= dt; if (pu.ft <= 0) { if (pu.hp <= 0) return puEnd(false); pu.qi++; if (pu.qi >= 10) return puEnd(true); puNextQ(); }
   }
 }
@@ -2464,7 +2467,7 @@ function renderPulse() {
     return;
   }
   const top = document.createElement("div"); top.className = "puhud"; top.innerHTML = '<span id="puHp"></span><span id="puPg"></span>'; box.appendChild(top);
-  const cd = document.createElement("div"); cd.className = "pucard"; cd.id = "puCard"; cd.innerHTML = '<small id="puL"></small><b id="puQ"></b><em id="puR"></em>'; box.appendChild(cd);
+  const cd = document.createElement("div"); cd.className = "pucard"; cd.id = "puCard"; cd.innerHTML = '<small id="puL"></small><b id="puQ"></b><em id="puR"></em><i id="puBar" style="display:block;height:6px;border-radius:3px;background:rgba(251,113,133,.18);margin-top:8px;overflow:hidden"><u id="puBarF" style="display:block;height:100%;width:0;background:#e0505f;text-decoration:none"></u></i>'; box.appendChild(cd);
   const w = document.createElement("div"); w.className = "puwrap"; w.innerHTML = '<canvas id="puCv"></canvas>'; box.appendChild(w);
 }
 const phS = { m: "menu", q: [], i: 0, sc: 0, cb: 0, mx: 0, ok: 0, er: 0, t: 60, tm: null, ans: false, wr: [] };
