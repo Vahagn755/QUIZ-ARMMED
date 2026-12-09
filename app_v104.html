@@ -2409,7 +2409,7 @@ function puStep(dt) {
   pu.bub.forEach(b => { b.x -= b.s * dt; if (b.x < -20) { b.x = pu.W + 20; b.y = Math.random() * pu.H; } });
   const bf = document.getElementById("puBarF");
   if (pu.ph === "run") {
-    if (pu.rd < 2.6) { pu.rd += dt; if (bf) bf.style.width = Math.min(100, pu.rd / 2.6 * 100) + "%"; }
+    if (bf) bf.style.background = (PUT[pu.lv] || PUT[0])[3]; if (pu.rd < 2.6) { pu.rd += dt; if (bf) bf.style.width = Math.min(100, pu.rd / 2.6 * 100) + "%"; }
     else pu.bl.forEach(b => { b.x -= 105 * dt; });
     for (const b of pu.bl) { if (b.hit) continue; const cx = Math.max(b.x, Math.min(px, b.x + b.w)), cy = Math.max(b.y - b.h / 2, Math.min(pu.y, b.y + b.h / 2)); if ((px - cx) ** 2 + (pu.y - cy) ** 2 < R * R) { b.hit = true; puFb(b.ok, "ՍԽԱԼ"); return; } }
     if (pu.bl.every(b => b.x + b.w < -10)) puFb(false, "ԲԱՑ ԹՈՂԵՑԻՐ");
@@ -2421,12 +2421,13 @@ function puStep(dt) {
 function puEnd(win) {
   puStop(); const d = puLoad(); d.s = d.s || []; const st = win ? pu.hp : 0; if (win && st > (d.s[pu.lv] || 0)) d.s[pu.lv] = st; puSave(d); pu.win = win; pu.m = "res"; renderPulse(); window.scrollTo(0, 0);
 }
+const PUT = [["#fbd5dd","#fde8ec","214,69,80","#e0505f"],["#c9e8fb","#e8f5fd","14,165,233","#0ea5e9"],["#fde3c4","#fff3e2","234,138,40","#ea8a28"],["#fdf0b5","#fffae0","202,160,10","#caa00a"],["#e4d4fb","#f3ebfe","139,92,246","#8b5cf6"],["#c8f0e0","#e6f9f1","16,185,129","#10b981"]];
 function puDraw() {
   const cv = document.getElementById("puCv"); if (!cv) return; const c = cv.getContext("2d"), W = pu.W, H = pu.H, px = W * .24;
-  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fbd5dd"); g.addColorStop(1, "#fde8ec"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  pu.fl.forEach(f => { c.strokeStyle = "rgba(214,69,80,.14)"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(f.x + f.l, f.y); c.stroke(); });
-  pu.bub.forEach(b => { c.beginPath(); c.arc(b.x, b.y, b.r, 0, 7); c.fillStyle = "rgba(220,90,110,.16)"; c.fill(); c.beginPath(); c.arc(b.x - b.r * .3, b.y - b.r * .3, b.r * .3, 0, 7); c.fillStyle = "rgba(255,255,255,.35)"; c.fill(); });
-  c.strokeStyle = "rgba(214,69,80,.35)"; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 6); c.lineTo(W, 6); c.moveTo(0, H - 6); c.lineTo(W, H - 6); c.stroke();
+  const g = c.createLinearGradient(0, 0, 0, H); const T = PUT[pu.lv] || PUT[0]; g.addColorStop(0, T[0]); g.addColorStop(1, T[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  pu.fl.forEach(f => { c.strokeStyle = "rgba(" + T[2] + ",.14)"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(f.x + f.l, f.y); c.stroke(); });
+  pu.bub.forEach(b => { c.beginPath(); c.arc(b.x, b.y, b.r, 0, 7); c.fillStyle = "rgba(" + T[2] + ",.16)"; c.fill(); c.beginPath(); c.arc(b.x - b.r * .3, b.y - b.r * .3, b.r * .3, 0, 7); c.fillStyle = "rgba(255,255,255,.35)"; c.fill(); });
+  c.strokeStyle = "rgba(" + T[2] + ",.35)"; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 6); c.lineTo(W, 6); c.moveTo(0, H - 6); c.lineTo(W, H - 6); c.stroke();
   pu.bl.forEach(b => {
     const fb = pu.ph === "fb", col = fb && b.ok ? "#4ca35a" : (b.hit && !b.ok ? "#d64550" : "#ffffff"), tx = col === "#ffffff" ? "#1f2937" : "#fff";
     const sc = 1 + b.pop * .12; c.save(); c.translate(b.x + b.w / 2, b.y); c.scale(sc, sc); c.translate(-(b.x + b.w / 2), -b.y); c.shadowColor = "rgba(0,0,0,.18)"; c.shadowBlur = 10; c.shadowOffsetY = 3; c.fillStyle = col; c.beginPath(); c.roundRect(b.x, b.y - b.h / 2, b.w, b.h, 14); c.fill(); c.restore();
