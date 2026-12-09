@@ -68,11 +68,11 @@ with sync_playwright() as p:
         pg.goto("file://" + os.path.join(ROOT, latest))
         pg.wait_for_timeout(1800)
         check(not errs, f"[{w}px] JS սխալներ չկան {errs[:1]}")
-        n = pg.evaluate("[document.querySelectorAll('#featured .feat').length, document.querySelectorAll('#quick button').length]")
+        n = pg.evaluate("[document.querySelectorAll('#featured .feat, #gExam .feat').length, document.querySelectorAll('#quick button').length]")
         check(n == [3, 4], f"[{w}px] գլխավոր էջ՝ 3 մեծ քարտ + 4 արագ կոճակ {n}")
         sw, iw = pg.evaluate("[document.documentElement.scrollWidth, innerWidth]")
         check(sw <= iw, f"[{w}px] հորիզոնական ողողում չկա ({sw}/{iw})")
-        for sel, name in (("#featured .feat:nth-child(1)", "Մասնագիտություններ"), ("#featured .feat:nth-child(2)", "Լիցենզիա"), ("#featured .feat:nth-child(3)", "Անգլերեն")):
+        for sel, name in (("#featured .feat:nth-child(1)", "Մասնագիտություններ"), ("#gExam .feat:nth-child(1)", "Լիցենզիա"), ("#featured .feat:nth-child(2)", "Անգլերեն")):
             pg.evaluate("goHub()")
             pg.click(sel)
             pg.wait_for_timeout(250)
